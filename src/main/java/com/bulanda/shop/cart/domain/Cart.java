@@ -4,14 +4,15 @@ import com.bulanda.shop.cart.domain.event.CartCheckedOut;
 import com.bulanda.shop.cart.domain.event.CartCreated;
 import com.bulanda.shop.cart.domain.event.ItemAdded;
 import com.bulanda.shop.cart.domain.event.ItemRemoved;
+import com.bulanda.shop.cart.domain.exception.CartAccessDeniedException;
 import com.bulanda.shop.cart.domain.exception.CartExpiredException;
 import com.bulanda.shop.cart.domain.exception.CartNotOpenException;
 import com.bulanda.shop.cart.domain.exception.EmptyCartException;
 
 import java.time.Duration;
 import java.time.Instant;
+import java.util.Collections;
 import java.util.HashMap;
-import java.util.List;
 import java.util.Map;
 
 public class Cart {
@@ -71,5 +72,19 @@ public class Cart {
         if (quantity <= 0) throw new IllegalArgumentException("Ilość musi być > 0");
     }
 
+    /** Izolacja użytkowników: tylko właściciel może czytać i modyfikować koszyk. */
+    public void ensureOwnedBy(UserId requester) {
+        if (!userId.equals(requester)) throw new CartAccessDeniedException(id);
+    }
+
+    public boolean isOpen(Instant now) { return status == CartStatus.OPEN && !isExpired(now); }
+
     public boolean isExpired(Instant now) { return !now.isBefore(expiresAt); }
+
+    public CartId id() { return id; }
+    public UserId userId() { return userId; }
+    public CartStatus status() { return status; }
+    public Instant createdAt() { return createdAt; }
+    public Instant expiresAt() { return expiresAt; }
+    public Map<ProductId, Integer> items() { return Collections.unmodifiableMap(items); }
 }
