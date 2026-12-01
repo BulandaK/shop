@@ -34,12 +34,13 @@ public class HttpProductCatalog implements ProductCatalog {
                     .retrieve()
                     .body(ProductResponse.class);
             return Optional.ofNullable(product)
-                    .map(p -> new ProductInfo(id, p.name(), new Money(p.price())));
+                    .map(p -> new ProductInfo(id, p.name(), new Money(p.price()),
+                            p.availableCount() == null ? 0 : p.availableCount()));
         } catch (HttpClientErrorException.NotFound e) {
             return Optional.empty();
         }
     }
 
-    record ProductResponse(Long id, String name, BigDecimal price) {
+    record ProductResponse(Long id, String name, BigDecimal price, Long availableCount) {
     }
 }
