@@ -60,7 +60,8 @@ public class Cart {
         ensureModifiable(now);
         if (items.isEmpty()) throw new EmptyCartException(id);
         status = CartStatus.CHECKED_OUT;
-        return new CartCheckedOut(id, userId, Map.copyOf(items), now);
+        expiresAt = now.plus(TTL);                 // blokady trzymane jeszcze przez TTL na przejęcie przez zamówienie
+        return new CartCheckedOut(id, userId, Map.copyOf(items), now, expiresAt);
     }
 
     private void ensureModifiable(Instant now) {

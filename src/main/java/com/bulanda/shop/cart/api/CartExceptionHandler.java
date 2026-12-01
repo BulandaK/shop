@@ -35,6 +35,7 @@ public class CartExceptionHandler {
             case CartNotOpenException e -> HttpStatus.CONFLICT;                   // 409
             case EmptyCartException e -> HttpStatus.UNPROCESSABLE_ENTITY;         // 422
             case ProductNotAvailableException e -> HttpStatus.UNPROCESSABLE_ENTITY; // 422
+            case ProductLockedException e -> HttpStatus.CONFLICT;                 // 409
             default -> HttpStatus.BAD_REQUEST;
         };
     }

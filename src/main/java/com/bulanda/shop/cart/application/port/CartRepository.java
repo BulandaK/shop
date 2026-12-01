@@ -9,6 +9,8 @@ import com.bulanda.shop.cart.domain.event.CartCreated;
 import com.bulanda.shop.cart.domain.event.ItemAdded;
 import com.bulanda.shop.cart.domain.event.ItemRemoved;
 
+import java.time.Instant;
+import java.util.List;
 import java.util.Map;
 import java.util.Optional;
 
@@ -28,10 +30,14 @@ public interface CartRepository {
 
     void create(CartCreated event);
 
-    /** Atomowo zwiększa ilość produktu; rzuca wyjątek, jeśli koszyk nie jest już otwarty. */
-    void addItem(ItemAdded event);
+    /**
+     * Atomowo zwiększa ilość produktu i blokuje dodane sztuki dla tego koszyka.
+     * Rzuca wyjątek, jeśli koszyk nie jest otwarty, wygasł albo po dodaniu suma blokad
+     * wszystkich niewygasłych koszyków przekroczyłaby {@code availableCount}.
+     */
+    void addItem(ItemAdded event, long availableCount);
 
-    /** Atomowo zmniejsza ilość produktu i usuwa go przy ilości ≤ 0. */
+    /** Atomowo zmniejsza ilość produktu (usuwa go przy ilości ≤ 0) i zwalnia odpowiednie blokady. */
     void removeItem(ItemRemoved event);
 
     /**
@@ -39,4 +45,13 @@ public interface CartRepository {
      * Zlecenie powstaje z tej zawartości, a nie z wcześniej wczytanej kopii agregatu.
      */
     Map<ProductId, Integer> checkout(CartCheckedOut event);
+
+    /** Koszyki, których czas życia minął przed {@code now} (najwyżej {@code limit} sztuk). */
+    List<CartId> findExpired(Instant now, int limit);
+
+    /**
+     * Usuwa wygasły koszyk razem z jego blokadami produktów.
+     * Zwraca {@code false}, jeśli koszyk nie jest już wygasły albo usunęła go inna instancja.
+     */
+    boolean deleteExpired(CartId id, Instant now);
 }
