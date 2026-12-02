@@ -1,0 +1,26 @@
+meta {
+  name: Ilosc 0 - 400
+  type: http
+  seq: 7
+}
+
+post {
+  url: {{baseUrl}}/carts/{{bobCart}}/items
+  body: json
+  auth: none
+}
+
+headers {
+  X-User-Id: {{bob}}
+}
+
+body:json {
+  {
+    "productId": {{productB}},
+    "quantity": 0
+  }
+}
+
+tests {
+  test("status 400", () => expect(res.status).to.equal(400));
+}

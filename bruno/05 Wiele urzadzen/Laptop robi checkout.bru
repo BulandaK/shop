@@ -1,0 +1,23 @@
+meta {
+  name: Laptop robi checkout
+  type: http
+  seq: 5
+}
+
+post {
+  url: {{baseUrl}}/carts/{{sharedCart}}/checkout
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+script:post-response {
+  bru.setVar("aliceOrder2", res.body.id);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+}

@@ -1,0 +1,37 @@
+meta {
+  name: Utworz produkt A (3 szt)
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/products
+  body: json
+  auth: none
+}
+
+body:json {
+  {
+    "name": "{{productAName}}",
+    "price": 25.00,
+    "category": "BOOKS",
+    "availableCount": 3
+  }
+}
+
+script:pre-request {
+  const run = Date.now().toString(36);
+  bru.setVar("alice", "alice-" + run);
+  bru.setVar("bob", "bob-" + run);
+  bru.setVar("mallory", "mallory-" + run);
+  bru.setVar("productAName", "Kubek " + Math.floor(Math.random() * 1e6));
+}
+
+script:post-response {
+  bru.setVar("productA", res.body.id);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+  test("stan 3 szt", () => expect(res.body.availableCount).to.equal(3));
+}

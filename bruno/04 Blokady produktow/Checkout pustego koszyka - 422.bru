@@ -1,0 +1,20 @@
+meta {
+  name: Checkout pustego koszyka - 422
+  type: http
+  seq: 6
+}
+
+post {
+  url: {{baseUrl}}/carts/{{bobCart}}/checkout
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{bob}}
+}
+
+tests {
+  test("status 422", () => expect(res.status).to.equal(422));
+  test("kod błędu CART_EMPTY", () => expect(res.body.code).to.equal("CART_EMPTY"));
+}

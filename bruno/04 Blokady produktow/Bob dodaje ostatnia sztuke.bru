@@ -1,0 +1,26 @@
+meta {
+  name: Bob dodaje ostatnia sztuke
+  type: http
+  seq: 2
+}
+
+post {
+  url: {{baseUrl}}/carts/{{bobCart}}/items
+  body: json
+  auth: none
+}
+
+headers {
+  X-User-Id: {{bob}}
+}
+
+body:json {
+  {
+    "productId": {{productA}},
+    "quantity": 1
+  }
+}
+
+tests {
+  test("status 204", () => expect(res.status).to.equal(204));
+}

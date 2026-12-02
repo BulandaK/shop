@@ -1,0 +1,21 @@
+meta {
+  name: Dwa zamowienia i dwa powiadomienia
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/notifications
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("2 powiadomienia", () => expect(res.body).to.have.lengthOf(2));
+  test("najnowsze na początku", () => expect(res.body[0].orderId).to.equal(bru.getVar("aliceOrder2")));
+}

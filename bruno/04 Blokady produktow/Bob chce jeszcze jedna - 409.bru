@@ -1,0 +1,27 @@
+meta {
+  name: Bob chce jeszcze jedna - 409
+  type: http
+  seq: 3
+}
+
+post {
+  url: {{baseUrl}}/carts/{{bobCart}}/items
+  body: json
+  auth: none
+}
+
+headers {
+  X-User-Id: {{bob}}
+}
+
+body:json {
+  {
+    "productId": {{productA}},
+    "quantity": 1
+  }
+}
+
+tests {
+  test("status 409", () => expect(res.status).to.equal(409));
+  test("kod błędu PRODUCT_LOCKED", () => expect(res.body.code).to.equal("PRODUCT_LOCKED"));
+}

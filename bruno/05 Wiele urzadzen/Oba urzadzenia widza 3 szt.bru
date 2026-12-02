@@ -1,0 +1,21 @@
+meta {
+  name: Oba urzadzenia widza 3 szt
+  type: http
+  seq: 4
+}
+
+get {
+  url: {{baseUrl}}/carts/{{sharedCart}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("3 szt produktu B", () => expect(res.body.lines[0].quantity).to.equal(3));
+  test("suma 30.00", () => expect(res.body.total).to.equal(30));
+}

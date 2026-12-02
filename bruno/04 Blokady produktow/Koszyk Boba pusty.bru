@@ -1,0 +1,20 @@
+meta {
+  name: Koszyk Boba pusty
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/carts/{{bobCart}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{bob}}
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("brak pozycji", () => expect(res.body.lines).to.have.lengthOf(0));
+}

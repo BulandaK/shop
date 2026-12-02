@@ -1,0 +1,21 @@
+meta {
+  name: Lista moich zamowien
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/orders
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("jedno zamówienie", () => expect(res.body).to.have.lengthOf(1));
+  test("to samo id co zlecenie", () => expect(res.body[0].id).to.equal(bru.getVar("aliceOrder")));
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Cudzy koszyk - 403
+  type: http
+  seq: 1
+}
+
+get {
+  url: {{baseUrl}}/carts/{{aliceCart}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{mallory}}
+}
+
+tests {
+  test("status 403", () => expect(res.status).to.equal(403));
+  test("kod błędu CART_ACCESS_DENIED", () => expect(res.body.code).to.equal("CART_ACCESS_DENIED"));
+}

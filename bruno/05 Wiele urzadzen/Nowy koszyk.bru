@@ -1,0 +1,23 @@
+meta {
+  name: Nowy koszyk
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/carts
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+script:post-response {
+  bru.setVar("sharedCart", res.body.cartId);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+}

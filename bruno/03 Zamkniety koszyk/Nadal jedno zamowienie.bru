@@ -1,0 +1,20 @@
+meta {
+  name: Nadal jedno zamowienie
+  type: http
+  seq: 3
+}
+
+get {
+  url: {{baseUrl}}/orders
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("drugi checkout nie utworzył zamówienia", () => expect(res.body).to.have.lengthOf(1));
+}

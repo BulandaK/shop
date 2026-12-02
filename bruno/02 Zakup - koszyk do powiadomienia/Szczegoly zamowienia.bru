@@ -1,0 +1,23 @@
+meta {
+  name: Szczegoly zamowienia
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/orders/{{aliceOrder}}
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("w realizacji", () => expect(res.body.status).to.equal("PROCESSING"));
+  test("data rozpoczęcia realizacji", () => expect(res.body.processingStartedAt).to.be.a("string"));
+  test("suma 50.00", () => expect(res.body.total).to.equal(50));
+  test("pochodzi z koszyka", () => expect(res.body.cartId).to.equal(bru.getVar("aliceCart")));
+}

@@ -1,0 +1,25 @@
+meta {
+  name: Powiadomienia
+  type: http
+  seq: 7
+}
+
+get {
+  url: {{baseUrl}}/notifications
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 200", () => expect(res.status).to.equal(200));
+  test("jest powiadomienie o rozpoczęciu realizacji", () => {
+    const n = res.body.find(x => x.orderId === bru.getVar("aliceOrder"));
+    expect(n.type).to.equal("ORDER_PROCESSING_STARTED");
+    expect(n.message).to.contain("Rozpoczęliśmy realizację");
+  });
+  test("dokładnie jedno (bez duplikatów)", () => expect(res.body).to.have.lengthOf(1));
+}

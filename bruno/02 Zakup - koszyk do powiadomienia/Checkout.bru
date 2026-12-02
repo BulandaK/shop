@@ -1,0 +1,29 @@
+meta {
+  name: Checkout
+  type: http
+  seq: 4
+}
+
+post {
+  url: {{baseUrl}}/carts/{{aliceCart}}/checkout
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+script:post-response {
+  bru.setVar("aliceOrder", res.body.id);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+  test("zlecenie z sumą 50.00", () => expect(res.body.total).to.equal(50));
+  test("zlecenie dla właściwego koszyka", () => expect(res.body.cartId).to.equal(bru.getVar("aliceCart")));
+}
+
+docs {
+  Zamyka koszyk i publikuje OrderRequested. Domena zamówień odbiera je, tworzy zamówienie i wysyła powiadomienie.
+}

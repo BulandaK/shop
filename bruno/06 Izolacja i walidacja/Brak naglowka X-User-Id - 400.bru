@@ -1,0 +1,15 @@
+meta {
+  name: Brak naglowka X-User-Id - 400
+  type: http
+  seq: 8
+}
+
+get {
+  url: {{baseUrl}}/orders
+  body: none
+  auth: none
+}
+
+tests {
+  test("status 400", () => expect(res.status).to.equal(400));
+}

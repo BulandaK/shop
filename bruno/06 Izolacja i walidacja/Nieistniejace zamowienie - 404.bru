@@ -1,0 +1,20 @@
+meta {
+  name: Nieistniejace zamowienie - 404
+  type: http
+  seq: 5
+}
+
+get {
+  url: {{baseUrl}}/orders/00000000-0000-0000-0000-000000000000
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 404", () => expect(res.status).to.equal(404));
+  test("kod błędu ORDER_NOT_FOUND", () => expect(res.body.code).to.equal("ORDER_NOT_FOUND"));
+}

@@ -1,0 +1,20 @@
+meta {
+  name: Nieistniejacy koszyk - 404
+  type: http
+  seq: 6
+}
+
+get {
+  url: {{baseUrl}}/carts/00000000-0000-0000-0000-000000000000
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+tests {
+  test("status 404", () => expect(res.status).to.equal(404));
+  test("kod błędu CART_NOT_FOUND", () => expect(res.body.code).to.equal("CART_NOT_FOUND"));
+}

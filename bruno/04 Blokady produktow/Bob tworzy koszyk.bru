@@ -1,0 +1,23 @@
+meta {
+  name: Bob tworzy koszyk
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/carts
+  body: none
+  auth: none
+}
+
+headers {
+  X-User-Id: {{bob}}
+}
+
+script:post-response {
+  bru.setVar("bobCart", res.body.cartId);
+}
+
+tests {
+  test("status 201", () => expect(res.status).to.equal(201));
+}

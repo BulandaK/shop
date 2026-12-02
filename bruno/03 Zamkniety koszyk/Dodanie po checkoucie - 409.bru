@@ -1,0 +1,27 @@
+meta {
+  name: Dodanie po checkoucie - 409
+  type: http
+  seq: 1
+}
+
+post {
+  url: {{baseUrl}}/carts/{{aliceCart}}/items
+  body: json
+  auth: none
+}
+
+headers {
+  X-User-Id: {{alice}}
+}
+
+body:json {
+  {
+    "productId": {{productB}},
+    "quantity": 1
+  }
+}
+
+tests {
+  test("status 409", () => expect(res.status).to.equal(409));
+  test("kod błędu CART_NOT_OPEN", () => expect(res.body.code).to.equal("CART_NOT_OPEN"));
+}
